@@ -1,0 +1,209 @@
+@import "tailwindcss";
+
+/* Class-based dark mode: <html class="dark">. A `.dark` wrapper also works
+   locally (the landing hero is always rendered with dark tokens). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+  Design tokens — names mirror the Figma variables exactly (file
+  "Izhevsk Place", 01 · Color / 02 · Typography / 03 · Spacing).
+  Colour tokens live in @theme so Tailwind generates utilities for them,
+  e.g. text-text-primary, bg-bg-page, border-border-divider, bg-brand-bg.
+  Light values here; dark overrides in the `.dark` block below.
+*/
+@theme {
+  --font-sans: "Golos Text", ui-sans-serif, system-ui, sans-serif;
+
+  /* text */
+  --color-text-primary: #151515;
+  --color-text-secondary: #757575;
+  --color-text-secondary-alpha: #151515a3;
+  --color-text-tertiary-alpha: #1515155c;
+  --color-text-quaternary: #e0e0e0;
+  --color-text-placeholder: #15151552;
+  --color-text-on-inverse: #ffffff;
+
+  /* backgrounds */
+  --color-bg-page: #f8f8f8;
+  --color-bg-primary: #ffffff;
+  --color-bg-card: #ffffffcc;
+  --color-bg-inverse: #151515;
+
+  /* borders */
+  --color-border-divider: #15151514;
+  --color-border-card: #ffffff;
+  --color-border-primary: #d4d4d4;
+  --color-border-active: #151515;
+
+  /* fills */
+  --color-fill-subtle: #1515150a;
+  --color-fill-subtle-strong: #15151514;
+
+  /* brand & accents */
+  --color-brand-bg: #f31a7c;
+  --color-brand-content: #f31a7c;
+  --color-brand-faint: #f31a7c11;
+  --color-accent-orange-default: #f8712b;
+  --color-accent-orange-content: #f8712b;
+  --color-accent-purple-content: #682fff;
+  --color-accent-purple-pale: #682fff22;
+  --color-success-bg: #3cbd2c;
+  --color-success-content: #3cbd2c;
+  --color-success-pale: #3cbd2c22;
+
+  /* components */
+  --color-component-button-primary-bg: #353535;
+  --color-component-button-primary-fg: #ffffff;
+  --color-component-button-light-bg: #1515150a;
+  --color-component-button-light-fg: #151515a3;
+  --color-component-segment-bg: #1515150a;
+  --color-component-segment-slider-bg: #ffffff;
+  --color-component-input-bg: #ffffff;
+  --color-component-input-border: #ececec;
+  --color-component-input-accessory-bg: #1515150a;
+  --color-component-checkbox-checked-bg: #151515;
+  --color-component-menu-bg: #ffffffde;
+
+  /* palette */
+  --color-palette-base-white: #ffffff;
+  --color-palette-alpha-white-24: #ffffff3d;
+
+  /* radius (overrides Tailwind defaults to match Figma) */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-card: 12px;
+  --radius-lg: 16px;
+  --radius-squircle-lg: 24px;
+  --radius-modal-squircle: 32px;
+  --radius-full: 9999px;
+
+  /* elevation (Shadow/XS, Shadow/LG) */
+  --shadow-xs: 0px 1px 4px 0px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0px 96px 80px 0px rgba(0, 0, 0, 0.07), 0px 35px 29px 0px rgba(0, 0, 0, 0.06),
+    0px 17px 14px 0px rgba(0, 0, 0, 0.05), 0px 8px 7px 0px rgba(0, 0, 0, 0.04),
+    0px 3px 3px 0px rgba(0, 0, 0, 0.03);
+
+  /* tokens:extra-light — page builders add missing light colour tokens below */
+  /* add-event */
+  --color-text-tertiary: #b5b5b5;
+  /* moderation */
+  --color-accent-orange-pale: #d9632622;
+  --color-error-pale: #ed2b3222;
+  /* profile */
+  --color-accent-blue-pale: #325ffa22;
+  --color-accent-blue-content: #146aeb;
+  --color-error-content: #ed2b32;
+  --color-component-toggle-active-bg: #151515;
+  --color-component-toggle-knob: #ffffff;
+}
+
+/* Non-colour tokens referenced by Figma reference code as var(--…) */
+:root {
+  --font-family-sans: "Golos Text", ui-sans-serif, system-ui, sans-serif;
+  --font-size-xxxs: 10px;
+  --font-size-xxs: 12px;
+  --font-size-xs: 13px;
+  --font-size-sm: 14px;
+  --font-size-md: 16px;
+  --font-size-lg: 18px;
+  --font-size-xl: 20px;
+  --font-size-xxxl: 24px;
+  --font-size-title: 32px;
+  --space-4: 4px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --inset-input-x: 14px;
+  --inset-input-y: 11px;
+  --inset-input-sm-x: 10px;
+  --inset-input-sm-y: 8px;
+}
+
+.dark {
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #d4d4d4;
+  --color-text-secondary-alpha: #ffffffc9;
+  --color-text-tertiary-alpha: #ffffff80;
+  --color-text-quaternary: #555555;
+  --color-text-placeholder: #ffffff52;
+  --color-text-on-inverse: #151515;
+
+  --color-bg-page: #151515;
+  --color-bg-primary: #151515;
+  --color-bg-card: #ffffff0a;
+  --color-bg-inverse: #ffffff;
+
+  --color-border-divider: #ffffff14;
+  --color-border-card: #ffffff0a;
+  --color-border-primary: #959595;
+  --color-border-active: #ffffff;
+
+  --color-fill-subtle: #ffffff14;
+  --color-fill-subtle-strong: #ffffff29;
+
+  --color-brand-content: #f6539d;
+  --color-accent-orange-default: #fba67a;
+  --color-accent-orange-content: #f98346;
+  --color-accent-purple-content: #7b49ff;
+  --color-success-content: #54c546;
+
+  --color-component-button-primary-bg: #ffffff;
+  --color-component-button-primary-fg: #151515;
+  --color-component-button-light-bg: #ffffff14;
+  --color-component-button-light-fg: #ffffffa3;
+  --color-component-segment-bg: #ffffff14;
+  --color-component-segment-slider-bg: #ffffff29;
+  --color-component-input-bg: #151515;
+  --color-component-input-border: #353535;
+  --color-component-input-accessory-bg: #ffffff14;
+  --color-component-checkbox-checked-bg: #ffffff;
+  --color-component-menu-bg: #232323cc;
+
+  /* tokens:extra-dark — page builders add matching dark overrides below */
+  /* add-event */
+  --color-text-tertiary: #959595;
+  /* moderation */
+  --color-accent-orange-pale: #d9632622;
+  --color-error-pale: #ed2b3222;
+  /* profile */
+  --color-accent-blue-content: #287eff;
+  --color-error-content: #f9524e;
+  --color-component-toggle-active-bg: #54c546;
+}
+
+html { color-scheme: light; }
+html.dark { color-scheme: dark; }
+body {
+  margin: 0;
+  background: var(--color-bg-page);
+  color: var(--color-text-primary);
+  font-family: var(--font-family-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Typography — Figma text styles (02 · Typography) */
+@utility display-mega { font-size: 72px; line-height: 1; font-weight: 600; letter-spacing: -0.03em; }
+@utility display-title { font-size: var(--font-size-title); line-height: 1.2; font-weight: 600; letter-spacing: -0.2px; }
+@utility display-price { font-size: var(--font-size-xxxl); line-height: 1.3; font-weight: 500; }
+@utility heading-xl { font-size: var(--font-size-xxxl); line-height: 1.2; font-weight: 600; }
+@utility heading-lg { font-size: var(--font-size-xl); line-height: 1.2; font-weight: 600; }
+@utility heading-md { font-size: var(--font-size-lg); line-height: 1.2; font-weight: 600; }
+@utility heading-sm { font-size: var(--font-size-md); line-height: 1.5; font-weight: 600; }
+@utility body-lg { font-size: var(--font-size-lg); line-height: 1.5; font-weight: 400; }
+@utility body-md { font-size: var(--font-size-md); line-height: 1.5; font-weight: 400; }
+@utility body-sm { font-size: var(--font-size-sm); line-height: 1.5; font-weight: 400; }
+@utility body-xs { font-size: var(--font-size-xs); line-height: 1.5; font-weight: 400; }
+@utility label-md { font-size: var(--font-size-md); line-height: 1.5; font-weight: 500; }
+@utility label-sm { font-size: var(--font-size-sm); line-height: 1.5; font-weight: 500; }
+@utility label-xs { font-size: var(--font-size-xxs); line-height: 1; font-weight: 500; }
+@utility label-micro { font-size: var(--font-size-xxxs); line-height: 1; font-weight: 500; }
+@utility button-md { font-size: var(--font-size-md); line-height: 1; font-weight: 500; }
+@utility button-sm { font-size: var(--font-size-sm); line-height: 1; font-weight: 500; }
+@utility input-md { font-size: var(--font-size-md); line-height: 1; font-weight: 400; }
+
+/* Hide scrollbars on horizontal chip/day scrollers (mobile designs). */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+@keyframes hero-progress { from { width: 0%; } to { width: 100%; } }

@@ -1,0 +1,82 @@
+name: Deploy
+
+# Ships the frontend to https://izhevsk-place.online without breaking open tabs.
+#
+# Triggers on a push to `deploy`, not to `main`: merging is not deploying.
+# The build runs on a GitHub-hosted runner; the deploy job runs on the
+# production host itself (self-hosted runner, deploy user): no SSH, no upload
+# to the server. See docs/DEPLOYING.md.
+
+on:
+  push:
+    branches: [deploy]
+  workflow_dispatch:
+
+# Never two deploys at once: they share releases/ and current.
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+
+      - run: npm ci
+      - run: npm run lint
+
+      - name: Build
+        env:
+          # Repository variable (Settings, Secrets and variables, Actions, Variables).
+          VITE_API_URL: ${{ vars.VITE_API_URL }}
+        run: |
+          if [ -z "${VITE_API_URL}" ]; then
+            echo "::error::Set the repository variable VITE_API_URL (for example https://api.izhevsk-place.online)."
+            exit 1
+          fi
+          npm run build
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
+
+  deploy:
+    needs: build
+    runs-on: [self-hosted, Linux, izhevsk-web]
+    environment: production
+    env:
+      APP_ROOT: /var/www/izhevsk/web
+      # The address users reach; the switch is verified through it.
+      PUBLIC_URL: https://izhevsk-place.online
+      KEEP_RELEASES: '5'
+    steps:
+      # Only for scripts/; the site itself is the artifact.
+      - uses: actions/checkout@v4
+        with:
+          clean: true
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+
+      - name: Release and switch
+        run: bash scripts/release.sh dist
+
+      - name: Report the live release
+        if: always()
+        run: |
+          echo "current -> $(readlink "${APP_ROOT}/current" || echo none)"
+          cat "${APP_ROOT}/current/RELEASE_INFO" 2>/dev/null || true

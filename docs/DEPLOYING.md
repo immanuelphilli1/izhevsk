@@ -6,7 +6,7 @@ The site is served as static files by nginx from `/var/www/izhevsk/web/current` 
 
 1. Push to the `deploy` branch. Merging to `main` does not deploy.
 2. `.github/workflows/deploy.yml` builds on a GitHub-hosted runner: `npm ci`, `npm run lint`, `npm run build` with `VITE_API_URL` from the repository variable, and uploads `dist/` as an artifact.
-3. The deploy job runs on the self-hosted runner **on the production host** (labels `izhevsk-web`, user `deploy`). It downloads `dist/` and runs `scripts/release.sh dist`:
+3. The deploy job runs on the self-hosted runner **on the production host** (labels `izhevsk-web`, user `izhevskman`). It downloads `dist/` and runs `scripts/release.sh dist`:
    1. Copy `dist/` into `releases/<sha>` (`<sha>-r1` and so on when that sha already has a directory). Write `.version` and `RELEASE_INFO`.
    2. Copy in the previous release's own hashed assets (below).
    3. Probe: `index.html` exists and every local file it references exists. A failure removes the new release; the live one is untouched.
@@ -37,7 +37,7 @@ git push origin origin/main:deploy
 
 ## Rollback
 
-On the server, as `deploy` (each deploy copies the script there):
+On the server, as `izhevskman` (each deploy copies the script there):
 
 ```bash
 /var/www/izhevsk/web/rollback.sh            # the previous release

@@ -2,7 +2,7 @@
 # Publish a built frontend (dist/) as a new release and switch it live
 # without breaking open tabs.
 #
-# Run on the production host by the self-hosted runner, as the deploy user
+# Run on the production host by the self-hosted runner, as the server user (izhevskman)
 # (.github/workflows/deploy.yml):
 #
 #   scripts/release.sh [dist-dir]

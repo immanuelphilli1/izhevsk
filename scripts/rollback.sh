@@ -2,7 +2,7 @@
 # Switch the frontend back to an earlier release.
 #
 # Each deploy copies this script to /var/www/izhevsk/web/rollback.sh (the
-# release directories hold only the built site). On the server, as deploy:
+# release directories hold only the built site). On the server, as izhevskman:
 #
 #   /var/www/izhevsk/web/rollback.sh            # the previous release
 #   /var/www/izhevsk/web/rollback.sh <name>     # a named release (ls -1t /var/www/izhevsk/web/releases)

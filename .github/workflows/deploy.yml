@@ -4,7 +4,7 @@ name: Deploy
 #
 # Triggers on a push to `deploy`, not to `main`: merging is not deploying.
 # The build runs on a GitHub-hosted runner; the deploy job runs on the
-# production host itself (self-hosted runner, deploy user): no SSH, no upload
+# production host itself (self-hosted runner, server user izhevskman): no SSH, no upload
 # to the server. See docs/DEPLOYING.md.
 
 on:
